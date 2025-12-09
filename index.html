@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>슬라이드 퍼즐 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>슬라이드 퍼즐 게임</h1>
+
+        <div class="controls">
+            <div class="slider-container">
+                <div class="slider-item">
+                    <label for="size">퍼즐 크기: <span id="sizeValue">4</span>x<span id="sizeValue2">4</span></label>
+                    <input type="range" id="size" min="3" max="10" value="4">
+                </div>
+                <div class="slider-item">
+                    <label for="borderRadius">모서리: <span id="borderRadiusValue">10</span>px</label>
+                    <input type="range" id="borderRadius" min="0" max="30" value="10">
+                </div>
+                <div class="slider-item">
+                    <label for="gap">간격: <span id="gapValue">5</span>px</label>
+                    <input type="range" id="gap" min="0" max="20" value="5">
+                </div>
+            </div>
+            <button id="shuffle">섞기</button>
+        </div>
+
+        <div class="image-controls">
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+            <button id="uploadBtn">이미지 업로드</button>
+            <button id="modeToggle">숫자 모드</button>
+            <button id="removeImage" class="hidden">이미지 제거</button>
+        </div>
+
+        <div class="game-info">
+            <div class="info-item">
+                <span>이동 횟수:</span>
+                <span id="moves">0</span>
+            </div>
+            <div class="info-item">
+                <span>시간:</span>
+                <span id="timer">00:00</span>
+            </div>
+        </div>
+
+        <div id="puzzle-container">
+            <div id="puzzle-board"></div>
+        </div>
+
+        <div id="winMessage" class="win-message hidden">
+            <div class="win-content">
+                <h2>축하합니다!</h2>
+                <p>퍼즐을 완성했습니다!</p>
+                <p>이동 횟수: <span id="finalMoves"></span></p>
+                <p>소요 시간: <span id="finalTime"></span></p>
+                <button id="playAgain">다시 플레이</button>
+            </div>
+        </div>
+
+        <div id="cropModal" class="crop-modal hidden">
+            <div class="crop-modal-content">
+                <h2>이미지 영역 선택</h2>
+                <p>퍼즐로 만들 부분을 정사각형으로 선택하세요</p>
+                <div class="crop-container">
+                    <div id="cropImageWrapper">
+                        <img id="cropImage" src="" alt="Crop">
+                        <div id="cropOverlay">
+                            <div id="cropBox">
+                                <div class="crop-handle corner top-left"></div>
+                                <div class="crop-handle corner top-right"></div>
+                                <div class="crop-handle corner bottom-left"></div>
+                                <div class="crop-handle corner bottom-right"></div>
+                                <div class="crop-handle edge top"></div>
+                                <div class="crop-handle edge bottom"></div>
+                                <div class="crop-handle edge left"></div>
+                                <div class="crop-handle edge right"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="crop-controls">
+                    <button id="cropConfirm">확인</button>
+                    <button id="cropCancel">취소</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
